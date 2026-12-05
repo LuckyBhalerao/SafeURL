@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeURL Threat Inspector</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <img src="assets/icon48.png" alt="SafeURL Shield" class="brand-icon">
+      <div class="brand-title">Safe<span>URL</span></div>
+    </div>
+    <div class="badge-version">v2.0 AI</div>
+  </div>
+
+  <div class="url-box">
+    <div class="url-label">Active Target URL</div>
+    <div id="targetUrl" class="url-display">Detecting active tab...</div>
+  </div>
+
+  <div id="statusContainer"></div>
+
+  <div id="metricsContainer" class="metrics-grid" style="display: none;">
+    <div class="metric-item">
+      <div class="metric-label">Risk Rating</div>
+      <div id="riskLevel" class="metric-value">--</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-label">Confidence</div>
+      <div id="confidenceVal" class="metric-value">--</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-label">Security Scheme</div>
+      <div id="schemeVal" class="metric-value">--</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-label">Inspected At</div>
+      <div id="timestampVal" class="metric-value">--</div>
+    </div>
+  </div>
+
+  <button id="rescanBtn" class="btn-scan">
+    <span id="btnIcon">🔍</span>
+    <span id="btnText">Scan Active Tab</span>
+  </button>
+
+  <p class="disclaimer">
+    Experimental AI heuristics. Machine learning predictions do not guarantee website safety.
+  </p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

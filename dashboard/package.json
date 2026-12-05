@@ -1,0 +1,15 @@
+{
+  "name": "safeurl-dashboard",
+  "version": "2.0.0",
+  "private": true,
+  "description": "SafeURL Intelligent Phishing URL Detection - React Analytics Dashboard",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
+

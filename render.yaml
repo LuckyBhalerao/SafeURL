@@ -1,0 +1,36 @@
+# Render Blueprint Specification for SafeURL Production Deployment
+# Docs: https://render.com/docs/blueprint-spec
+
+version: "1"
+
+services:
+  # SafeURL FastAPI Backend Service + Integrated React Dashboard
+  - type: web
+    name: safeurl-api
+    runtime: python
+    region: oregon
+    plan: free
+    branch: main
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn backend.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_URL
+        fromDatabase:
+          name: safeurl-db
+          property: connectionString
+      - key: ALLOWED_ORIGINS
+        value: "https://safeurl-api.onrender.com,https://safeurl.vercel.app,http://localhost:3000,http://127.0.0.1:3000"
+      - key: LOG_LEVEL
+        value: INFO
+
+databases:
+  # Managed PostgreSQL Database for Scan Persistence & Analytics
+  - name: safeurl-db
+    region: oregon
+    plan: free
+    databaseName: safeurl
+    user: safeurl_admin
+    ipAllowList: []
