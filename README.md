@@ -351,3 +351,5 @@ Analyzes a URL and saves the scan record to SQLite history.
 - **Compromised Legitimate Domains**: If an attacker compromises a high-reputation domain and hosts a phishing page deep within a directory, purely lexical features may yield false negatives. Layered defense (DNS sinkholing, MFA, endpoint protection) remains essential.
 - **No Active Blocking**: SafeURL acts as an informational advisory detector. It does not tamper with system firewalls or intercept network packets without explicit user consent.
 
+#   S a f e U R L  
+ 
