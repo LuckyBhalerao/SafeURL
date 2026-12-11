@@ -20,3 +20,4 @@ Thumbs.db
 .idea/
 backend.log
 backend.log
+backend_err.log
