@@ -11,7 +11,7 @@
   const API_BASE =
     (window.location.origin.includes(":8001") || window.location.origin.includes(":8000"))
       ? window.location.origin
-      : "http://127.0.0.1:8001";
+      : "https://safeurl-api-z2v8.onrender.com";
 
   function App() {
     const [activeTab, setActiveTab] = useState("overview");
@@ -340,30 +340,30 @@
           ),
           dailyStats.length > 0
             ? h("div", { className: "bar-chart-container" },
-                dailyStats.map((item) => {
-                  const phishHeight = Math.max(6, Math.round(((item.phishing || 0) / maxDaily) * 120));
-                  const legitHeight = Math.max(6, Math.round(((item.legitimate || 0) / maxDaily) * 120));
-                  return h("div", { key: item.date, className: "bar-group" },
-                    h("div", { className: "bar-val-tooltip" }, item.total),
-                    h("div", { className: "bars-stack" },
-                      h("div", {
-                        className: "single-bar phishing",
-                        style: { height: `${phishHeight}px` },
-                        title: `${item.date}: ${item.phishing} phishing detected`
-                      }),
-                      h("div", {
-                        className: "single-bar legit",
-                        style: { height: `${legitHeight}px` },
-                        title: `${item.date}: ${item.legitimate} clean verified`
-                      })
-                    ),
-                    h("div", { className: "bar-date-label" }, item.date.slice(5))
-                  );
-                })
-              )
+              dailyStats.map((item) => {
+                const phishHeight = Math.max(6, Math.round(((item.phishing || 0) / maxDaily) * 120));
+                const legitHeight = Math.max(6, Math.round(((item.legitimate || 0) / maxDaily) * 120));
+                return h("div", { key: item.date, className: "bar-group" },
+                  h("div", { className: "bar-val-tooltip" }, item.total),
+                  h("div", { className: "bars-stack" },
+                    h("div", {
+                      className: "single-bar phishing",
+                      style: { height: `${phishHeight}px` },
+                      title: `${item.date}: ${item.phishing} phishing detected`
+                    }),
+                    h("div", {
+                      className: "single-bar legit",
+                      style: { height: `${legitHeight}px` },
+                      title: `${item.date}: ${item.legitimate} clean verified`
+                    })
+                  ),
+                  h("div", { className: "bar-date-label" }, item.date.slice(5))
+                );
+              })
+            )
             : h("div", { style: { textAlign: "center", padding: "30px", color: "var(--text-muted)", fontSize: "13px" } },
-                "No daily scans recorded yet. Perform a scan below to see live activity."
-              ),
+              "No daily scans recorded yet. Perform a scan below to see live activity."
+            ),
 
           // Source Distribution Bar
           h("div", { style: { marginTop: "18px" } },
@@ -424,52 +424,52 @@
           ),
           stats.recent_scans && stats.recent_scans.length > 0
             ? h("div", { className: "data-table-wrapper" },
-                h("table", { className: "data-table" },
-                  h("thead", null,
-                    h("tr", null,
-                      h("th", null, "ID"),
-                      h("th", null, "URL"),
-                      h("th", null, "Source"),
-                      h("th", null, "Assessment"),
-                      h("th", null, "Risk Level"),
-                      h("th", null, "Confidence"),
-                      h("th", null, "Timestamp")
-                    )
-                  ),
-                  h("tbody", null,
-                    stats.recent_scans.map((item) =>
-                      h("tr", { key: item.id },
-                        h("td", null, `#${item.id}`),
-                        h("td", { className: "url-cell" }, item.url),
-                        h("td", null,
-                          h("span", {
-                            style: {
-                              fontSize: "11px",
-                              padding: "2px 6px",
-                              borderRadius: "4px",
-                              background: item.scan_source === "extension" ? "rgba(99, 102, 241, 0.2)" : "rgba(14, 165, 233, 0.2)",
-                              color: item.scan_source === "extension" ? "#818cf8" : "var(--accent-cyan)"
-                            }
-                          }, item.scan_source === "extension" ? "🧩 Extension" : "🖥️ Dashboard")
-                        ),
-                        h("td", null,
-                          h("span", {
-                            style: {
-                              color: item.prediction === 1 ? "var(--danger-red)" : "var(--safe-green)",
-                              fontWeight: "600"
-                            }
-                          }, item.prediction === 1 ? "⚠️ Phishing" : "🛡️ Clean")
-                        ),
-                        h("td", null,
-                          h("span", { className: `risk-tag ${item.risk_level.toLowerCase()}` }, item.risk_level)
-                        ),
-                        h("td", null, `${Math.round(item.confidence * 100)}%`),
-                        h("td", { style: { color: "var(--text-muted)", fontSize: "11px" } }, new Date(item.created_at).toLocaleString())
-                      )
+              h("table", { className: "data-table" },
+                h("thead", null,
+                  h("tr", null,
+                    h("th", null, "ID"),
+                    h("th", null, "URL"),
+                    h("th", null, "Source"),
+                    h("th", null, "Assessment"),
+                    h("th", null, "Risk Level"),
+                    h("th", null, "Confidence"),
+                    h("th", null, "Timestamp")
+                  )
+                ),
+                h("tbody", null,
+                  stats.recent_scans.map((item) =>
+                    h("tr", { key: item.id },
+                      h("td", null, `#${item.id}`),
+                      h("td", { className: "url-cell" }, item.url),
+                      h("td", null,
+                        h("span", {
+                          style: {
+                            fontSize: "11px",
+                            padding: "2px 6px",
+                            borderRadius: "4px",
+                            background: item.scan_source === "extension" ? "rgba(99, 102, 241, 0.2)" : "rgba(14, 165, 233, 0.2)",
+                            color: item.scan_source === "extension" ? "#818cf8" : "var(--accent-cyan)"
+                          }
+                        }, item.scan_source === "extension" ? "🧩 Extension" : "🖥️ Dashboard")
+                      ),
+                      h("td", null,
+                        h("span", {
+                          style: {
+                            color: item.prediction === 1 ? "var(--danger-red)" : "var(--safe-green)",
+                            fontWeight: "600"
+                          }
+                        }, item.prediction === 1 ? "⚠️ Phishing" : "🛡️ Clean")
+                      ),
+                      h("td", null,
+                        h("span", { className: `risk-tag ${item.risk_level.toLowerCase()}` }, item.risk_level)
+                      ),
+                      h("td", null, `${Math.round(item.confidence * 100)}%`),
+                      h("td", { style: { color: "var(--text-muted)", fontSize: "11px" } }, new Date(item.created_at).toLocaleString())
                     )
                   )
                 )
               )
+            )
             : h("div", { style: { textAlign: "center", padding: "20px", color: "var(--text-muted)" } }, "No scans recorded yet. Enter a URL above to perform the first analysis.")
         )
       );
@@ -830,54 +830,54 @@
             h("tbody", null,
               historyItems.length > 0
                 ? historyItems.map((item) =>
-                    h("tr", { key: item.id },
-                      h("td", null, `#${item.id}`),
-                      h("td", { className: "url-cell", title: item.url }, item.url),
-                      h("td", null,
-                        h("span", {
-                          style: {
-                            fontSize: "11px",
-                            padding: "2px 6px",
-                            borderRadius: "4px",
-                            background: item.scan_source === "extension" ? "rgba(99, 102, 241, 0.2)" : "rgba(14, 165, 233, 0.2)",
-                            color: item.scan_source === "extension" ? "#818cf8" : "var(--accent-cyan)"
-                          }
-                        }, item.scan_source === "extension" ? "🧩 Extension" : "🖥️ Dashboard")
-                      ),
-                      h("td", null,
-                        h("span", {
-                          style: {
-                            color: item.prediction === 1 ? "var(--danger-red)" : "var(--safe-green)",
-                            fontWeight: "600"
-                          }
-                        }, item.prediction === 1 ? "⚠️ Phishing" : "🛡️ Legitimate")
-                      ),
-                      h("td", null,
-                        h("span", { className: `risk-tag ${item.risk_level.toLowerCase()}` }, item.risk_level)
-                      ),
-                      h("td", null, `${Math.round(item.confidence * 100)}%`),
-                      h("td", { style: { color: "var(--text-muted)", fontSize: "11px" } }, new Date(item.created_at).toLocaleString()),
-                      h("td", null,
-                        h("button", {
-                          style: {
-                            background: "transparent",
-                            border: "1px solid var(--border-color)",
-                            color: "var(--accent-cyan)",
-                            padding: "3px 8px",
-                            borderRadius: "4px",
-                            cursor: "pointer",
-                            fontSize: "11px"
-                          },
-                          onClick: () => handleInspectScan(item.id)
-                        }, "Inspect")
-                      )
+                  h("tr", { key: item.id },
+                    h("td", null, `#${item.id}`),
+                    h("td", { className: "url-cell", title: item.url }, item.url),
+                    h("td", null,
+                      h("span", {
+                        style: {
+                          fontSize: "11px",
+                          padding: "2px 6px",
+                          borderRadius: "4px",
+                          background: item.scan_source === "extension" ? "rgba(99, 102, 241, 0.2)" : "rgba(14, 165, 233, 0.2)",
+                          color: item.scan_source === "extension" ? "#818cf8" : "var(--accent-cyan)"
+                        }
+                      }, item.scan_source === "extension" ? "🧩 Extension" : "🖥️ Dashboard")
+                    ),
+                    h("td", null,
+                      h("span", {
+                        style: {
+                          color: item.prediction === 1 ? "var(--danger-red)" : "var(--safe-green)",
+                          fontWeight: "600"
+                        }
+                      }, item.prediction === 1 ? "⚠️ Phishing" : "🛡️ Legitimate")
+                    ),
+                    h("td", null,
+                      h("span", { className: `risk-tag ${item.risk_level.toLowerCase()}` }, item.risk_level)
+                    ),
+                    h("td", null, `${Math.round(item.confidence * 100)}%`),
+                    h("td", { style: { color: "var(--text-muted)", fontSize: "11px" } }, new Date(item.created_at).toLocaleString()),
+                    h("td", null,
+                      h("button", {
+                        style: {
+                          background: "transparent",
+                          border: "1px solid var(--border-color)",
+                          color: "var(--accent-cyan)",
+                          padding: "3px 8px",
+                          borderRadius: "4px",
+                          cursor: "pointer",
+                          fontSize: "11px"
+                        },
+                        onClick: () => handleInspectScan(item.id)
+                      }, "Inspect")
                     )
                   )
+                )
                 : h("tr", null,
-                    h("td", { colSpan: 8, style: { textAlign: "center", padding: "30px", color: "var(--text-muted)" } },
-                      "No scan records found matching filter criteria."
-                    )
+                  h("td", { colSpan: 8, style: { textAlign: "center", padding: "30px", color: "var(--text-muted)" } },
+                    "No scan records found matching filter criteria."
                   )
+                )
             )
           )
         )
@@ -911,15 +911,15 @@
       const topFeatures = modelInfo?.feature_importances
         ? Object.entries(modelInfo.feature_importances).slice(0, 8)
         : [
-            ["shannon_entropy", 2861],
-            ["domain_length", 1733],
-            ["subdomain_length", 1474],
-            ["hostname_length", 1247],
-            ["path_length", 976],
-            ["url_length", 955],
-            ["letter_count", 937],
-            ["slash_count", 850]
-          ];
+          ["shannon_entropy", 2861],
+          ["domain_length", 1733],
+          ["subdomain_length", 1474],
+          ["hostname_length", 1247],
+          ["path_length", 976],
+          ["url_length", 955],
+          ["letter_count", 937],
+          ["slash_count", 850]
+        ];
 
       const maxImportance = topFeatures[0] ? topFeatures[0][1] : 1;
 
@@ -1068,21 +1068,21 @@
           h("h4", { style: { fontSize: "13px", color: "var(--text-secondary)", marginBottom: "8px" } }, "Extracted Feature Breakdown"),
           selectedScanDetail.features
             ? h("table", { className: "features-table" },
-                h("thead", null,
-                  h("tr", null,
-                    h("th", null, "Feature"),
-                    h("th", null, "Calculated Value")
-                  )
-                ),
-                h("tbody", null,
-                  Object.entries(selectedScanDetail.features).map(([k, v]) =>
-                    h("tr", { key: k },
-                      h("td", { className: "mono" }, k),
-                      h("td", null, String(v))
-                    )
+              h("thead", null,
+                h("tr", null,
+                  h("th", null, "Feature"),
+                  h("th", null, "Calculated Value")
+                )
+              ),
+              h("tbody", null,
+                Object.entries(selectedScanDetail.features).map(([k, v]) =>
+                  h("tr", { key: k },
+                    h("td", { className: "mono" }, k),
+                    h("td", null, String(v))
                   )
                 )
               )
+            )
             : h("div", { style: { color: "var(--text-muted)", fontSize: "12px" } }, "No detailed feature map saved for this legacy record.")
         )
       );
